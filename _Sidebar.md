@@ -1,1 +1,7 @@
 * [Home](Home)
+* [Collections](Collections)
+  * [DefaultHashMap](Collections#DefaultHashMap)
+* [Retryer](Retryer)
+  * [ExponentialJitterWaitStrategy](Retryer#ExponentialJitterWaitStrategy)
+  * [ExponentialWaitStrategy](Retryer#ExponentialWaitStrategy)
+  * [JitterWaitStrategy](Retryer#JitterWaitStrategy)
