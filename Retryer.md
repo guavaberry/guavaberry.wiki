@@ -79,7 +79,6 @@ Last waiting time: 13 seconds
 ```
 
 # ExponentialWaitStrategy
-
 This is a refactor of the [ExponentialWaitStrategy](https://github.com/rholder/guava-retrying/blob/master/src/main/java/com/github/rholder/retry/WaitStrategies.java) class from guava-retrying based on `Duration` instead of `long` for declaring the delays.
 
 The main benefits of this strategy is that it avoids overwhelming the server by multiple
@@ -92,3 +91,15 @@ The timeout for the i-th attempt is calculated in the following way:
 ```
 
 Where `attempt` is the number of current attempts and `max_timeout` is the capped value for the calculated timeout.
+
+# CompositeJitterWaitStrategy
+This implementation of {@link WaitStrategy} helps you combining an existing waiting strategy with a randomization factor.
+
+The interval for the i-th retry is calculated in the following way:
+```
+  min_value = wait * (1 - randomization_factor)
+  max_value = wait
+```
+
+Where `wait` is the wait time calculated for the i-th attempt by the existing waiting strategy and
+`randomization_factor` is a double belonging to the interval [0.0, 1.0].
