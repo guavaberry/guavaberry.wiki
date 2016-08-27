@@ -3,6 +3,6 @@ The Guavaberry project is an extension of the more popular [Google guava](https:
 
 As also Guava User Guide states, trawling through Javadoc isn't always the most effective way to learn how to make best use of a library. For this reason, this user guide provides readable and pleasant explanations of some of the most popular and most powerful features of Guava.
 
-* Collections: Guavaberry's extensions to the JDK collections ecosystem. 
+* [Collections](Collections): Guavaberry's extensions to the JDK collections ecosystem. 
   * DefaultHashMap, is the [Python's defaultdict](https://docs.python.org/3/library/collections.html#collections.defaultdict)-like for Java.
-* Retryer: smarter retrying strategies for an arbitrary function call.
+* [Retryer](Retryer): smarter retrying strategies for an arbitrary function call.
