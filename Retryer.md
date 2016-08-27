@@ -1,5 +1,36 @@
+The following are wait strategies that can be used together with [guava-retrying](https://github.com/rholder/guava-retrying) library.
+In particular, Guavaberry introduces exponential wait strategies that can be combined with jitter in order to guarantee a more reliable retry mechanism in case of calls from multiple competing clients towards a remote server.
 
-# Example
+
+# ExponentialJitterWaitStrategy
+
+This implementation of [WaitStrategy](https://github.com/rholder/guava-retrying/blob/master/src/main/java/com/github/rholder/retry/WaitStrategy.java) is helpful whenever there are competing clients that
+are trying to call a remote server at the same time.
+
+The main benefits of this strategy is that it avoids overwhelming the server by multiple requests
+by slowing clients down using the classic exponential backoff.
+Moreover, since the reason of an impaired server might be due to the wave of requests coming
+from the clients, this strategy introduce an element of randomness (aka jitter) that ensures
+the requests are spread out along a randomized interval that grows exponentially for each attempt.
+The retry is capped to a maximum timeout in order to avoid the interval to grow indefinitely.
+
+The interval for the i-th retry is calculated in the following way:
+```
+  min_value = exponential_wait * (1 - randomization_factor)
+  max_value = exponential_wait
+```
+
+Where `exponential_wait` is the exponential time calculated for the i-th attempt and
+`randomization_factor` is a double belonging to the interval [0.0, 1.0].
+
+Choose the randomization factor wisely according to your use case.
+The more the randomization factor tends to zero the more the retry behavior will look like the classic
+exponential backoff. This can be useful whenever we know that the cause of an impaired server is not due to the
+competing clients. Conversely, the more the randomization factor tends to one the more the requests will be
+spread along the interval, allowing the server to digest the request more gradually and reducing contention
+between competing clients.
+
+## Example
 The following creates a `Callable` that returns always `null` and print to standard output the last waiting time (in seconds):
 ```java
     Callable<Boolean> callable = new Callable<Boolean>() {
