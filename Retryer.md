@@ -93,7 +93,7 @@ The timeout for the i-th attempt is calculated in the following way:
 Where `attempt` is the number of current attempts and `max_timeout` is the capped value for the calculated timeout.
 
 # CompositeJitterWaitStrategy
-This implementation of {@link WaitStrategy} helps you combining an existing waiting strategy with a randomization factor.
+This implementation of `WaitStrategy` helps you combining an existing waiting strategy with a randomization factor.
 
 The interval for the i-th retry is calculated in the following way:
 ```
