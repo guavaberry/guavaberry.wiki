@@ -103,3 +103,11 @@ The interval for the i-th retry is calculated in the following way:
 
 Where `wait` is the wait time calculated for the i-th attempt by the existing waiting strategy and
 `randomization_factor` is a double belonging to the interval [0.0, 1.0].
+
+## Example
+
+The following example creates a wait strategy combined with the `FixedWaitStrategy` in order to produce a waiting time between [5, 10]:
+```java
+WaitStrategy ws = WaitStrategies.compositeJitterWait(
+        com.github.rholder.retry.WaitStrategies.fixedWait(10, TimeUnit.SECONDS), 0.5D);
+```
