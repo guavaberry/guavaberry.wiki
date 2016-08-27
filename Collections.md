@@ -1,33 +1,17 @@
 
-# Example
-The following creates a `Callable` that returns always null and print to standard output the last waiting time:
-```java
-        Callable<Boolean> callable = new Callable<Boolean>() {
-            private long start = System.currentTimeMillis()/1000;
-            public Boolean call() throws Exception {
-                long end = System.currentTimeMillis()/1000;
-                System.out.println("Last waiting time: " + (end - start) + " seconds");
-                start = end;
-                return null; // do something else useful here
-            }
-        };
-```
+# DefaultHasMap
+This is the Java implementation of the [Python defaultdict](https://docs.python.org/3.6/library/collections.html#collections.defaultdict).
 
-Let's suppose we want to retry to the function call every time it return `null` and with an exponential waiting strategy with randomization factor (jitter) to zero and maximum waiting time 10 seconds:
-```java
-        Retryer<Boolean> retryer = RetryerBuilder.<Boolean>newBuilder()
-                .retryIfResult(Predicates.isNull())
-                .withWaitStrategy(WaitStrategies.exponentialJitterWait(Duration.ofSeconds(10), 0.0D))
-                .build();
+`DefaultHashMap` is a subclass of `HashMap` that overrides
+only the method `HashMap#get(Object)`. This class accepts as argument
+an instance factory. If a certain key is missing in the map,
+the class produces a default instance and returns it as a value.
 
-        retryer.call(callable);
-```
-The result would be a perfect exponential backoff strategy with waiting time capped to 10 seconds:
-```
-Last waiting time: 0 seconds
-Last waiting time: 1 seconds
-Last waiting time: 2 seconds
-Last waiting time: 4 seconds
-Last waiting time: 8 seconds
-Last waiting time: 10 seconds
+The remaining functionality is the same as for the `HashMap` class.
+
+## Example
+A simple example on how to use {@link DefaultHashMap}:
+```java
+DefaultHashMap<Integer, List<String>> map = new DefaultHashMap(() -> new ArrayList<>());
+map.get(11).add("first");
 ```
