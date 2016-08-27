@@ -78,5 +78,17 @@ Last waiting time: 7 seconds
 Last waiting time: 13 seconds
 ```
 
+# ExponentialWaitStrategy
 
+This is a refactor of the [ExponentialWaitStrategy](https://github.com/rholder/guava-retrying/blob/master/src/main/java/com/github/rholder/retry/WaitStrategies.java) class from guava-retrying based on `Duration` instead of `long` for declaring the delays.
 
+The main benefits of this strategy is that it avoids overwhelming the server by multiple
+requests by slowing clients down using the classic exponential backoff.
+The retry is capped to a maximum timeout in order to avoid the interval to grow indefinitely.
+
+The timeout for the i-th attempt is calculated in the following way:
+```
+  exponential_wait = min(max_timeout, 2**(attempts-1))
+```
+
+Where `attempt` is the number of current attempts and `max_timeout` is the capped value for the calculated timeout.
