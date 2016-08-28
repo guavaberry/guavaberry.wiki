@@ -10,7 +10,7 @@ the class produces a default instance and returns it as a value.
 The remaining functionality is the same as for the `HashMap` class.
 
 ## Example
-A simple example on how to use {@link DefaultHashMap}:
+A simple example on how to use `DefaultHashMap`:
 ```java
 DefaultHashMap<Integer, List<String>> map = new DefaultHashMap(() -> new ArrayList<>());
 map.get(11).add("first");
