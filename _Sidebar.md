@@ -1,6 +1,6 @@
 * [Home](Home)
 * [Collections](Collections)
-  * [DefaultHashMap](Collections#eefaulthashmap)
+  * [DefaultHashMap](Collections#defaulthashmap)
 * [Retryer](Retryer)
   * [ExponentialJitterWaitStrategy](Retryer#exponentialjitterwaitstrategy)
   * [ExponentialWaitStrategy](Retryer#exponentialwaitstrategy)
