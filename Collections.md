@@ -1,5 +1,5 @@
 
-# DefaultHasMap
+# DefaultHashMap
 This is the Java implementation of the [Python defaultdict](https://docs.python.org/3.6/library/collections.html#collections.defaultdict).
 
 `DefaultHashMap` is a subclass of `HashMap` that overrides
